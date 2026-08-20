@@ -1,0 +1,138 @@
+/* =====================================================================
+   REAL TALK — DESIGN TOKENS
+   Visual identity: "American zine" — thick ink outlines, hard offset
+   shadows, warm paper, neon-sign accents, halftone texture.
+   Everything is a token so the whole academy can be re-skinned.
+   ===================================================================== */
+:root{
+  /* ---- ink & paper ---- */
+  --ink:#14131A;
+  --ink-2:#3A3746;
+  --ink-3:#6B6779;
+  --paper:#FFF6E9;
+  --paper-2:#FFFFFF;
+  --paper-3:#F4ECDD;
+  --line:#14131A;
+
+  /* ---- neon signs ---- */
+  --brand:#FF5A36;   /* signal orange  */
+  --electric:#4D7CFE;/* subway blue    */
+  --mint:#16C79A;    /* diner mint     */
+  --sun:#FFC93C;     /* taxi yellow    */
+  --grape:#7C5CFF;   /* night violet   */
+  --rose:#FF3D77;    /* lipstick pink  */
+
+  --ok:#12A87C;
+  --bad:#E63946;
+  --warn:#E8890C;
+
+  /* ---- level colors ---- */
+  --a1:#16C79A;
+  --a2:#FFC93C;
+  --b1:#FF5A36;
+  --b2:#4D7CFE;
+  --c1:#7C5CFF;
+
+  /* ---- skills ---- */
+  --sk-listening:#4D7CFE;
+  --sk-speaking:#FF5A36;
+  --sk-reading:#16C79A;
+  --sk-writing:#7C5CFF;
+  --sk-grammar:#FF3D77;
+  --sk-vocab:#FFC93C;
+  --sk-pronunciation:#12A87C;
+
+  /* ---- geometry ---- */
+  --r-sm:10px;
+  --r:16px;
+  --r-lg:24px;
+  --r-xl:34px;
+  --bw:3px;                       /* ink border width           */
+  --shadow:5px 5px 0 var(--ink);  /* hard comic offset          */
+  --shadow-sm:3px 3px 0 var(--ink);
+  --shadow-lg:9px 9px 0 var(--ink);
+  --soft:0 10px 30px rgba(20,19,26,.13);
+
+  /* ---- type ---- */
+  --f-display:"Segoe UI Black","Arial Black",Impact,"Haettenschweiler",system-ui,sans-serif;
+  --f-body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --f-hand:"Comic Sans MS","Segoe Print","Bradley Hand",cursive;
+  --f-mono:"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace;
+
+  --t-xs:.74rem;
+  --t-sm:.86rem;
+  --t-md:1rem;
+  --t-lg:1.2rem;
+  --t-xl:1.6rem;
+  --t-2xl:2.2rem;
+  --t-3xl:3.1rem;
+  --t-4xl:4.3rem;
+
+  /* ---- layout ---- */
+  --wrap:1180px;
+  --gap:18px;
+  --topbar-h:66px;
+
+  /* ---- motion ---- */
+  --fast:.14s cubic-bezier(.3,.9,.4,1);
+  --med:.28s cubic-bezier(.3,.9,.4,1);
+  --pop:.4s cubic-bezier(.2,1.5,.5,1);
+
+  color-scheme:light;
+}
+
+/* ---------------- DARK: "night shift" ---------------- */
+html[data-theme="dark"]{
+  --ink:#F3EEE4;
+  --ink-2:#C9C2B6;
+  --ink-3:#98918A;
+  --paper:#16151C;
+  --paper-2:#211F29;
+  --paper-3:#2C2937;
+  --line:#000;
+  --shadow:5px 5px 0 #000;
+  --shadow-sm:3px 3px 0 #000;
+  --shadow-lg:9px 9px 0 #000;
+  --soft:0 12px 34px rgba(0,0,0,.55);
+  --ok:#3ED8A8;
+  --bad:#FF6B75;
+  color-scheme:dark;
+}
+
+@media (prefers-reduced-motion:reduce){
+  :root{ --fast:0s; --med:0s; --pop:0s; }
+}
+
+/* ---------------------------------------------------------------------
+   The viewer's theme has THREE states: an explicit choice stamps
+   data-theme on <html>, and the default "system" setting stamps nothing.
+   Without this block, a system-dark viewer would get the light palette's
+   text on the host's dark ground before the app boots — an unreadable
+   black page. Guarded so an explicit light choice always wins.
+   --------------------------------------------------------------------- */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#F3EEE4;
+    --ink-2:#C9C2B6;
+    --ink-3:#98918A;
+    --paper:#16151C;
+    --paper-2:#211F29;
+    --paper-3:#2C2937;
+    --line:#5A5568;                /* visible on a dark ground */
+    --shadow:5px 5px 0 #000;
+    --shadow-sm:3px 3px 0 #000;
+    --shadow-lg:9px 9px 0 #000;
+    --soft:0 12px 34px rgba(0,0,0,.55);
+    --ok:#3ED8A8;
+    --bad:#FF6B75;
+    color-scheme:dark;
+  }
+}
+
+/* Borders in the explicit dark theme need contrast too: pure black on a
+   near-black ground makes every card edge disappear. */
+html[data-theme="dark"]{ --line:#5A5568; }
+
+/* The page must paint its own ground: an embedded page with a
+   transparent body silently borrows the host's. */
+html, body{ background:var(--paper); }
